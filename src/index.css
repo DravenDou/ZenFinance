@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050506;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply text-neutral-100 antialiased;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  ::selection {
+    background: rgba(0, 255, 170, 0.2);
+    color: white;
+  }
+}
+
+@layer components {
+  .card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    @apply rounded-3xl;
+  }
+
+  .card-solid {
+    background: #0A0A0C;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    @apply rounded-3xl;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .input {
+    @apply w-full rounded-xl px-4 py-3 text-sm text-white transition-all focus:outline-none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .input:focus {
+    border-color: #00FFaa;
+    box-shadow: 0 0 0 3px rgba(0, 255, 170, 0.08);
+  }
+
+  .input-base {
+    @apply w-full rounded-xl px-4 py-3 text-sm text-white transition-all focus:outline-none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .input-base::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .input-base:focus {
+    border-color: #00FFaa;
+    box-shadow: 0 0 0 3px rgba(0, 255, 170, 0.08);
+  }
+
+  select.input-base,
+  select.input {
+    @apply text-white;
+    background-color: #0A0A0C;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  select.input-base option,
+  select.input option {
+    background-color: #0A0A0C;
+    color: white;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    background: #00FFaa;
+    color: #050506;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #00E699;
+    box-shadow: 0 0 30px rgba(0, 255, 170, 0.25);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all active:scale-[0.98];
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-ghost:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    background: #FF4D6A;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #FF3355;
+    box-shadow: 0 0 30px rgba(255, 77, 106, 0.25);
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-all;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-pill:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    @apply rounded-3xl p-6 flex items-center gap-5;
+  }
+
+  .ambient-glow {
+    position: absolute;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0, 255, 170, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-success {
+    background: #00FFaa;
+    box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+  }
+
+  .status-dot-warning {
+    background: #FFB800;
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.4);
+  }
+
+  .status-dot-danger {
+    background: #FF4D6A;
+    box-shadow: 0 0 10px rgba(255, 77, 106, 0.4);
+  }
+
+  .upgrade-card {
+    background: linear-gradient(145deg, rgba(0, 255, 170, 0.06), rgba(0, 255, 170, 0.02));
+    border: 1px solid rgba(0, 255, 170, 0.1);
+    @apply rounded-2xl p-5;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.4);
+}
